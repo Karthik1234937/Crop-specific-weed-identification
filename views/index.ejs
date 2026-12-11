@@ -1,0 +1,93 @@
+<%- include('partials/header', { activePage: 'home' }) %>
+
+<section class="header text-center px-4 fade-in">
+    <div class="py-3">
+        <h1 class="display-5 fw-bold mb-3"><%= translate('home.welcome') %></h1>
+        <p class="lead mb-4"><%= translate('home.subtitle') %></p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="/search" class="btn btn-primary btn-lg fw-semibold px-4">
+                <i class="bi bi-camera me-2"></i><%= translate('home.start_search') %>
+            </a>
+            <a href="/supplements" class="btn btn-outline-primary btn-lg fw-semibold px-4">
+                <i class="bi bi-shield-check me-2"></i><%= translate('home.view_chemical_control') %>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4 mb-5 fade-in">
+    <div class="col-md-4">
+        <div class="card h-100 border-0">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-3 text-primary fs-2"><i class="bi bi-search"></i></div>
+                <h2 class="card-title h4"><%= translate('nav.search') %></h2>
+                <p class="card-text text-muted flex-grow-1"><%= translate('home.search_description') %></p>
+                <a href="/search" class="btn btn-primary mt-3"><%= translate('home.start_search') %></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-3 text-success fs-2"><i class="bi bi-droplet-half"></i></div>
+                <h2 class="card-title h4"><%= translate('nav.supplements') %></h2>
+                <p class="card-text text-muted flex-grow-1"><%= translate('home.chemical_control_description') %></p>
+                <a href="/supplements" class="btn btn-success mt-3"><%= translate('home.view_chemical_control') %></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-3 text-info fs-2"><i class="bi bi-people"></i></div>
+                <h2 class="card-title h4"><%= translate('nav.contact') %></h2>
+                <p class="card-text text-muted flex-grow-1"><%= translate('home.contact_description') %></p>
+                <a href="/contact" class="btn btn-outline-primary mt-3"><%= translate('nav.contact') %></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-4 fade-in">
+    <h2 class="section-title text-center mb-4"><%= translate('home.why_choose_us') %></h2>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 text-center p-3">
+                <div class="card-body">
+                    <i class="bi bi-cloud-upload fs-1 text-primary mb-3"></i>
+                    <h3 class="h5 fw-semibold"><%= translate('home.easy_upload') %></h3>
+                    <p class="text-muted small mb-0"><%= translate('home.easy_upload_description') %></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 text-center p-3">
+                <div class="card-body">
+                    <i class="bi bi-translate fs-1 text-success mb-3"></i>
+                    <h3 class="h5 fw-semibold"><%= translate('home.multi_language') %></h3>
+                    <p class="text-muted small mb-0"><%= translate('home.multi_language_description') %></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 text-center p-3">
+                <div class="card-body">
+                    <i class="bi bi-bullseye fs-1 text-danger mb-3"></i>
+                    <h3 class="h5 fw-semibold"><%= translate('home.accurate_detection') %></h3>
+                    <p class="text-muted small mb-0"><%= translate('home.accurate_detection_description') %></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 text-center p-3">
+                <div class="card-body">
+                    <i class="bi bi-cart-check fs-1 text-warning mb-3"></i>
+                    <h3 class="h5 fw-semibold"><%= translate('home.purchase_links') %></h3>
+                    <p class="text-muted small mb-0"><%= translate('home.purchase_links_description') %></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

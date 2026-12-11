@@ -1,0 +1,136 @@
+<%- include('partials/header', { activePage: 'search', pageTitle: translate('result.weed_identification') }) %>
+
+<div class="fade-in">
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="card border-0 p-4 text-center">
+            <div class="text-danger mb-3"><i class="bi bi-exclamation-triangle fs-1"></i></div>
+            <h1 class="h3 fw-bold text-danger"><%= translate('search.error') %></h1>
+            <p class="lead text-muted mb-4"><%= error %></p>
+            <div>
+                <a href="/search" class="btn btn-primary">
+                    <i class="bi bi-arrow-left me-2"></i><%= translate('result.try_another') %>
+                </a>
+            </div>
+        </div>
+    <% } else { %>
+        <div class="result-card mb-4">
+            <div class="row align-items-center g-4">
+                <% if (image_url) { %>
+                    <div class="col-md-4">
+                        <div class="preview-container bg-light mb-0" style="height: 240px;">
+                            <img src="<%= image_url %>" alt="<%= weed_name %>" class="preview-image">
+                        </div>
+                    </div>
+                <% } %>
+                <div class="<%= image_url ? 'col-md-8' : 'col-12' %>">
+                    <span class="badge bg-primary mb-2"><%= translate('result.weed_identification') %></span>
+                    <h1 class="h2 fw-bold mb-3"><%= weed_name %></h1>
+
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+                        <% if (confidence && Number(confidence) > 0) { %>
+                            <div class="bg-light rounded p-2 px-3 border">
+                                <small class="text-muted d-block"><%= translate('result.confidence') %></small>
+                                <strong class="fs-5 text-success"><%= confidence %>%</strong>
+                            </div>
+                        <% } %>
+                        <% if (typeof morphological_group !== 'undefined' && morphological_group && morphological_group !== 'Unknown') { %>
+                            <div class="bg-light rounded p-2 px-3 border">
+                                <small class="text-muted d-block"><%= translate('result.morphological_group') %></small>
+                                <strong class="fs-5 text-primary"><%= morphological_group %></strong>
+                            </div>
+                        <% } %>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <a href="/supplements?weed=<%= encodeURIComponent(typeof supplement_key !== 'undefined' ? supplement_key : weed_name) %>" class="btn btn-success">
+                            <i class="bi bi-droplet me-2"></i><%= translate('result.view_chemical_control') %>
+                        </a>
+                        <a href="/search" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-repeat me-2"></i><%= translate('result.try_another') %>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-card mb-4">
+            <h2 class="section-title"><i class="bi bi-list-check me-2"></i><%= translate('result.characteristics') %></h2>
+            <% if (characteristics && characteristics.length > 0) { %>
+                <ul class="characteristics-list">
+                    <% characteristics.forEach(function(item) { %>
+                        <li><%= item %></li>
+                    <% }); %>
+                </ul>
+            <% } else { %>
+                <p class="text-muted mb-0"><%= translate('result.characteristic_placeholder') %></p>
+            <% } %>
+        </div>
+
+        <div class="mb-4">
+            <h2 class="section-title mb-3"><i class="bi bi-tools me-2"></i><%= translate('result.control_methods') %></h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="control-section h-100">
+                        <h3 class="h5 cultural-header"><i class="bi bi-tree me-2"></i><%= translate('result.cultural_methods') %></h3>
+                        <% if (cultural_methods && cultural_methods.length > 0) { %>
+                            <ul class="control-methods-list">
+                                <% cultural_methods.forEach(function(m) { %>
+                                    <li><%= m %></li>
+                                <% }); %>
+                            </ul>
+                        <% } else { %>
+                            <p class="text-muted small mb-0"><%= translate('result.no_cultural') %></p>
+                        <% } %>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="control-section h-100">
+                        <h3 class="h5 mechanical-header"><i class="bi bi-wrench me-2"></i><%= translate('result.mechanical_methods') %></h3>
+                        <% if (mechanical_methods && mechanical_methods.length > 0) { %>
+                            <ul class="control-methods-list">
+                                <% mechanical_methods.forEach(function(m) { %>
+                                    <li><%= m %></li>
+                                <% }); %>
+                            </ul>
+                        <% } else { %>
+                            <p class="text-muted small mb-0"><%= translate('result.no_mechanical') %></p>
+                        <% } %>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="control-section h-100">
+                        <h3 class="h5 chemical-header"><i class="bi bi-flask me-2"></i><%= translate('result.chemical_methods') %></h3>
+                        <% if (chemical_methods && chemical_methods.length > 0) { %>
+                            <ul class="control-methods-list">
+                                <% chemical_methods.forEach(function(m) { %>
+                                    <li><%= m %></li>
+                                <% }); %>
+                            </ul>
+                        <% } else { %>
+                            <p class="text-muted small mb-0"><%= translate('result.no_chemical') %></p>
+                        <% } %>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="control-section h-100">
+                        <h3 class="h5 biological-header"><i class="bi bi-bug me-2"></i><%= translate('result.biological_methods') %></h3>
+                        <% if (biological_methods && biological_methods.length > 0) { %>
+                            <ul class="control-methods-list">
+                                <% biological_methods.forEach(function(m) { %>
+                                    <li><%= m %></li>
+                                <% }); %>
+                            </ul>
+                        <% } else { %>
+                            <p class="text-muted small mb-0"><%= translate('result.no_biological') %></p>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

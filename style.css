@@ -2,20 +2,63 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
-    --primary-color: #2c5282;
-    --secondary-color: #4299e1;
-    --accent-color: #90cdf4;
-    --background-color: #f7fafc;
-    --text-color: #2d3748;
-    --cultural-color: #4CAF50;
-    --mechanical-color: #FF9800;
-    --chemical-color: #f44336;
-    --biological-color: #9C27B0;
-    --integrated-color: #2196F3;
+    --light-mint: #d8f3dc;
+    --light-sky: #e0f2fe;
+    --light-cream: #fefce8;
+    --primary-color: #2d6a4f;
+    --secondary-color: #40916c;
+    --accent-color: #95d5b2;
+    --background-color: #fafdf9;
+    --text-color: #1e293b;
+    --cultural-color: #2d6a4f;
+    --mechanical-color: #d97706;
+    --chemical-color: #dc2626;
+    --biological-color: #7c3aed;
+    --integrated-color: #0d9488;
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.border-primary {
+    border-color: var(--accent-color) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--secondary-color) !important;
+    border-color: var(--secondary-color) !important;
+    color: #ffffff;
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    background-color: rgba(255, 255, 255, 0.75);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: #ffffff !important;
 }
 
 body {
-    background-color: var(--background-color);
+    background: linear-gradient(180deg, var(--light-cream) 0%, #f4fbf6 50%, #f0f9ff 100%);
     color: var(--text-color);
     font-family: 'Poppins', sans-serif;
     font-size: 16px;
@@ -31,12 +74,13 @@ body {
 }
 
 .header {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
-    padding: 1.5rem 0;
+    background: linear-gradient(135deg, var(--light-mint) 0%, var(--light-sky) 55%, var(--light-cream) 100%);
+    color: var(--text-color);
+    border: 1px solid #cce6d5;
+    padding: 1.75rem 0;
     margin-bottom: 40px;
     border-radius: 15px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.08);
 }
 
 .initial-view {

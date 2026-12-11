@@ -1,0 +1,22 @@
+{
+  "address": "Department of Computer Science & Engineering, Kalasalingam Academy of Research and Education, Krishnankoil, Tamil Nadu 626126",
+  "phone": "+91 98765 43210",
+  "email": "support@cottonweedid.org",
+  "team_members": [
+    {
+      "name": "Karthik Reddy Kallam",
+      "role": "ML & Full-Stack Developer",
+      "linkedin": "https://www.linkedin.com/"
+    },
+    {
+      "name": "Veera Reddy Gajula",
+      "role": "Dataset & Model Training Engineer",
+      "linkedin": "https://www.linkedin.com/"
+    },
+    {
+      "name": "Agricultural Advisory Team",
+      "role": "Cotton Agronomy & Weed Management",
+      "linkedin": ""
+    }
+  ]
+}

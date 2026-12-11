@@ -1,0 +1,124 @@
+<%- include('partials/header', { activePage: 'search', pageTitle: translate('search.title') }) %>
+
+<div class="row justify-content-center fade-in">
+    <div class="col-lg-8">
+        <div class="card border-0 p-4 mb-4">
+            <div class="text-center mb-4">
+                <h1 class="h2 fw-bold text-primary"><%= translate('search.title') %></h1>
+                <p class="text-muted mb-0"><%= translate('search.subtitle') %></p>
+            </div>
+
+            <form id="predictForm" action="/predict" method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="fileInput" class="form-label fw-semibold"><%= translate('search.choose_image') %></label>
+                    <div id="dropZone" class="preview-container bg-light flex-column p-3 text-center" style="cursor: pointer;">
+                        <img id="imagePreview" class="preview-image d-none" alt="<%= translate('search.preview') %>">
+                        <div id="uploadPlaceholder">
+                            <i class="bi bi-cloud-arrow-up upload-icon d-block mb-2"></i>
+                            <p class="text-muted mb-1"><%= translate('search.select_image_label') %></p>
+                            <small class="text-secondary"><%= translate('search.file_types') %></small>
+                        </div>
+                    </div>
+                    <input type="file" id="fileInput" name="file" accept="image/*" class="form-control mt-2" required>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button id="submitBtn" type="submit" class="btn btn-success btn-lg">
+                        <span id="submitText"><i class="bi bi-cpu me-2"></i><%= translate('search.identify') %></span>
+                        <span id="loadingSpinner" class="d-none">
+                            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                            <%= translate('search.analyzing') %>
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card border-0 p-4 mb-4">
+            <h2 class="section-title mb-3"><i class="bi bi-journal-richtext me-2"></i><%= translate('search.directory_title') %></h2>
+            <div class="row g-2">
+                <% weedsList.forEach(function(weed) { %>
+                    <div class="col-sm-6 col-md-4">
+                        <a href="/result/<%= encodeURIComponent(weed.key) %>" class="btn btn-outline-secondary w-100 text-start d-flex justify-content-between align-items-center">
+                            <span class="text-truncate"><%= weed.label %></span>
+                            <i class="bi bi-chevron-right small"></i>
+                        </a>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+
+        <% if (typeof recentIdentifications !== 'undefined' && recentIdentifications.length > 0) { %>
+            <div class="card border-0 p-4">
+                <h2 class="section-title mb-3"><i class="bi bi-clock-history me-2"></i><%= translate('search.recent_title') %></h2>
+                <div class="list-group list-group-flush">
+                    <% recentIdentifications.forEach(function(item) { %>
+                        <a href="/result/<%= encodeURIComponent(item.scientific_name) %>" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong><%= item.dataset_name %></strong>
+                                <small class="text-muted ms-2">(<%= item.morphological_group %>)</small>
+                            </div>
+                            <span class="badge bg-success rounded-pill"><%= item.confidence %>%</span>
+                        </a>
+                    <% }); %>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<script>
+    const fileInput = document.getElementById('fileInput');
+    const dropZone = document.getElementById('dropZone');
+    const imagePreview = document.getElementById('imagePreview');
+    const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+    const predictForm = document.getElementById('predictForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitText = document.getElementById('submitText');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+
+    function showPreview(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            imagePreview.src = e.target.result;
+            imagePreview.classList.remove('d-none');
+            uploadPlaceholder.classList.add('d-none');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-primary');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-primary');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-primary');
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            fileInput.files = e.dataTransfer.files;
+            showPreview(e.dataTransfer.files[0]);
+        }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+            showPreview(e.target.files[0]);
+        }
+    });
+
+    predictForm.addEventListener('submit', () => {
+        submitBtn.disabled = true;
+        submitText.classList.add('d-none');
+        loadingSpinner.classList.remove('d-none');
+    });
+</script>
+
+<%- include('partials/footer') %>

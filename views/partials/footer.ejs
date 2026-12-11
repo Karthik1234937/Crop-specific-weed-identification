@@ -1,0 +1,56 @@
+    </main>
+
+    <footer class="footer border-top">
+        <div class="container text-center text-muted">
+            <p class="mb-0"><%= translate('footer.copyright') %></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function() {
+            var currentLang = '<%= language %>';
+            // Keep selected language across all internal links and forms even if iframe blocks cookies
+            if (currentLang && currentLang !== 'en') {
+                document.querySelectorAll('a[href^="/"]').forEach(function(a) {
+                    var href = a.getAttribute('href');
+                    if (!href || href.indexOf('/change_language') === 0 || href.indexOf('/change_crop') === 0 || href.indexOf('/static/') === 0) return;
+                    try {
+                        var u = new URL(href, window.location.origin);
+                        if (!u.searchParams.has('lang')) {
+                            u.searchParams.set('lang', currentLang);
+                            a.setAttribute('href', u.pathname + u.search + u.hash);
+                        }
+                    } catch (e) {}
+                });
+            }
+            document.querySelectorAll('form').forEach(function(form) {
+                var existing = form.querySelector('input[name="lang"]');
+                if (!existing) {
+                    existing = document.createElement('input');
+                    existing.type = 'hidden';
+                    existing.name = 'lang';
+                    form.appendChild(existing);
+                }
+                existing.value = currentLang;
+                if (form.getAttribute('action') && form.getAttribute('action').indexOf('/') === 0 && currentLang !== 'en') {
+                    try {
+                        var fu = new URL(form.getAttribute('action'), window.location.origin);
+                        fu.searchParams.set('lang', currentLang);
+                        form.setAttribute('action', fu.pathname + fu.search);
+                    } catch (e) {}
+                }
+            });
+            // Clean one-time alert parameters from URL bar and ensure crop dropdown shows Cotton
+            var cropSelect = document.getElementById('cropSelect');
+            if (cropSelect) cropSelect.value = 'cotton';
+            var pageUrl = new URL(window.location.href);
+            if (pageUrl.searchParams.has('crop_warning') || pageUrl.searchParams.has('contact_status')) {
+                pageUrl.searchParams.delete('crop_warning');
+                pageUrl.searchParams.delete('contact_status');
+                window.history.replaceState({}, '', pageUrl.pathname + pageUrl.search);
+            }
+        })();
+    </script>
+</body>
+</html>

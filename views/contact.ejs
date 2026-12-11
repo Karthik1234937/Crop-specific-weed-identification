@@ -1,0 +1,79 @@
+<%- include('partials/header', { activePage: 'contact', pageTitle: translate('contact.page_title') }) %>
+
+<div class="fade-in">
+    <div class="header text-center px-4 mb-4">
+        <h1 class="h2 fw-bold mb-2"><%= translate('contact.title') %></h1>
+        <p class="mb-0"><%= translate('contact.subtitle') %></p>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="card border-0 p-4 h-100">
+                <h2 class="section-title"><%= translate('contact.message_title') %></h2>
+                <form action="/contact" method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label"><%= translate('contact.name_label') %></label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label"><%= translate('contact.email_label') %></label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="subject" class="form-label"><%= translate('contact.subject_label') %></label>
+                        <input type="text" class="form-control" id="subject" name="subject" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label"><%= translate('contact.message_label') %></label>
+                        <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-send me-2"></i><%= translate('contact.send_button') %>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 p-4 h-100">
+                <h2 class="section-title"><%= translate('contact.contact_info_title') %></h2>
+                <p class="mb-3">
+                    <strong><i class="bi bi-geo-alt me-2 text-primary"></i><%= translate('contact.address_title') %>:</strong><br>
+                    <span class="text-muted"><%= address %></span>
+                </p>
+                <p class="mb-3">
+                    <strong><i class="bi bi-telephone me-2 text-primary"></i><%= translate('contact.phone_label') %>:</strong><br>
+                    <span class="text-muted"><%= phone %></span>
+                </p>
+                <p class="mb-0">
+                    <strong><i class="bi bi-envelope me-2 text-primary"></i><%= translate('contact.email_label') %>:</strong><br>
+                    <span class="text-muted"><%= email %></span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 p-4">
+        <h2 class="section-title mb-4"><%= translate('contact.team_title') %></h2>
+        <div class="row g-4">
+            <% team_members.forEach(function(member) { %>
+                <div class="col-md-4">
+                    <div class="team-member-card p-3 border rounded bg-light h-100">
+                        <div class="mx-auto mb-3 rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 96px; height: 96px; font-size: 2rem;">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-1"><%= member.name %></h3>
+                        <p class="text-muted small mb-2"><%= member.role %></p>
+                        <% if (member.linkedin) { %>
+                            <a href="<%= member.linkedin %>" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-linkedin me-1"></i><%= translate('contact.linkedin_profile') %>
+                            </a>
+                        <% } %>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

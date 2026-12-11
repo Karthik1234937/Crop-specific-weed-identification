@@ -1,0 +1,5 @@
+{
+  "name": "Crop-Specific Weed Identification",
+  "description": "Web-based weed identification and crop-specific control recommendation system for cotton crops with multilingual support (English, Telugu, Tamil, Hindi).",
+  "requestFramePermissions": []
+}

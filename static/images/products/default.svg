@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <rect width="320" height="200" fill="#f7fafc"/>
+  <rect x="115" y="45" width="90" height="120" rx="10" fill="#2c5282"/>
+  <rect x="135" y="25" width="50" height="24" rx="4" fill="#4299e1"/>
+  <rect x="128" y="75" width="64" height="54" rx="6" fill="#ffffff"/>
+  <path d="M160 86 C150 96, 150 112, 160 118 C170 112, 170 96, 160 86 Z" fill="#28a745"/>
+  <text x="160" y="185" font-family="sans-serif" font-size="13" fill="#4a5568" text-anchor="middle">Herbicide Product</text>
+</svg>
